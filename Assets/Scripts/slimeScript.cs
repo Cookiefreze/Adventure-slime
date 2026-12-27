@@ -18,12 +18,13 @@ public class Slime : MonoBehaviour
     public InputActionReference eat;
     public float health = 5;
     public eatScript eatScript;
-    public Rigidbody2D rigidbody2D;
-    public bool knock = false;
+    public bool knocked = false;
     public float _dir;
     public deathScript deathScript;
     public float eatCd = 0f;
     public float Spd = 1;
+    public InputActionReference dash;
+    public float dashing;
 
 
     void Start()
@@ -54,41 +55,58 @@ public class Slime : MonoBehaviour
         {
             animator.SetBool("IsEating",false);
         }
-
-        _moveDirection = move.action.ReadValue<Vector2>().x;
- 
-         }
-
-    private void FixedUpdate()
-
-    {
-            //    rb.MoveRotation(Mathf.MoveTowardsAngle(
-            // rb.rotation,
-            // 0f,
-            // rotationSpeed * Time.fixedDeltaTime));
-
-
-        
-        if (knock == true)
-        {
-            rb.linearVelocityX += _moveDirection * moveSpeed/5*Time.deltaTime;
-            _knock(_dir);
-
-        }
-        else
-        {
-            rb.linearVelocityX = _moveDirection * moveSpeed;
-
-        }
         if(rb.linearVelocityX < 0)
         {
             transform.rotation = Quaternion.Euler(transform.rotation.x,-180,transform.rotation.z);
+            _dir = -1;
+            
         }
         else if(rb.linearVelocityX > 0)
         {
             transform.rotation = Quaternion.Euler(transform.rotation.x,0,transform.rotation.z);
+            _dir = 1;
 
         }
+
+        _moveDirection = move.action.ReadValue<Vector2>().x;
+        if(dash.action.WasPressedThisFrame())
+        {
+            Dash();
+        }
+
+        if(dashing > 0)
+        {
+            dashing -= Time.deltaTime;
+        }
+        if(dashing <= 0.05)
+        {
+            rb.linearVelocityX = 0;
+        }
+  
+        
+ 
+         }
+
+
+    private void FixedUpdate()
+
+    {
+        //    rb.MoveRotation(Mathf.MoveTowardsAngle(
+        // rb.rotation,
+        // 0f,
+        // rotationSpeed * Time.fixedDeltaTime));
+
+        
+
+
+        if(dashing <= 0 && knocked == false)
+        {
+            Move();
+
+        }
+
+        
+
         
             animator.SetFloat("speed",Mathf.Abs(rb.linearVelocityX));
 
@@ -97,39 +115,31 @@ public class Slime : MonoBehaviour
 
 
     }
+void Move()
+    {
+            rb.linearVelocityX = _moveDirection * moveSpeed;
+
+    }
+    public void Knock()
+    {
+rb.linearVelocityX += _moveDirection * moveSpeed/5*Time.deltaTime;
+
+;
+
+    }
+    void Dash()
+    {
+        rb.linearVelocityX = 10*_dir;
+        dashing = 1f;
+
+    }
  
     void LateUpdate()
     {
 
-
-
-
-
     }
-    public void knockSet(float dir)
-    {
-        knock = true;
-        _dir = dir;
-        
 
-    }
-    public void _knock(float dir)
-    {
-        if (dir == -1)
-        {
-        if (rigidbody2D.linearVelocityX > -20)
-        {
-            knock = false;
-        }
-        }
-        else if (dir == 1)
-        {
-        if (rigidbody2D.linearVelocityX < 20)
-        {
-            knock = false;
-        }
-        }
-    }
+    
 
 
 }

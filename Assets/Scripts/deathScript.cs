@@ -5,11 +5,11 @@ using UnityEngine;
 public class deathScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public float PlhighestPoint;
-    public float PlLowestPoint;
     public Animator animator;
     public Rigidbody2D rb;
     public Slime playerScript;
+    public Collider2D collider2D;
+    public GameObject mapLimit;
 
 
     void Start()
@@ -25,9 +25,14 @@ public class deathScript : MonoBehaviour
             {
                 StartCoroutine(die());
             }
-        if(transform.position.y < PlLowestPoint || transform.position.y > PlhighestPoint)
+        Collider2D[] mapLimitCollider = mapLimit.GetComponentsInChildren<Collider2D>();
+        foreach(Collider2D col in mapLimitCollider){
+            
+        
+        if(collider2D.IsTouching(col))
         {
         StartCoroutine(die());
+        }
         }
     }
    public IEnumerator die()

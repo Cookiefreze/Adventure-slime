@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - RedSlime
+  - Ground
   layers:
   - Default
   - TransparentFX

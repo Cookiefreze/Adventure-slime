@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 using UnityEngine.Timeline;
 
 public class redSlimeScript : MonoBehaviour
@@ -20,6 +21,9 @@ public class redSlimeScript : MonoBehaviour
     public float knockBackRange = 0.5f;
     public jumpScriptPlayer jumpScriptPlayer;
     public Animator animator;
+    public TilemapCollider2D tilemapCollider2D;
+    public int jumpT = 1;
+    public float jumpPower = 15f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {        
@@ -31,6 +35,7 @@ public class redSlimeScript : MonoBehaviour
         redSlimeCollider = gameObject.GetComponent<Collider2D>();
         groundscript = GameObject.FindAnyObjectByType<groundscript>().GetComponent<groundscript>();
         jumpScriptPlayer = GameObject.FindGameObjectWithTag("Player").GetComponent<jumpScriptPlayer>();
+        tilemapCollider2D = GameObject.FindGameObjectWithTag("Ground").GetComponent<TilemapCollider2D>();
 
 
     }
@@ -100,13 +105,23 @@ public class redSlimeScript : MonoBehaviour
             rb.linearVelocityX = -1 * speed;
             transform.rotation = Quaternion.Euler(0, -180, 0);
         }
-    if(playerPosition.position.y > transform.position.y + 5)
+            if (redSlimeCollider.IsTouching(tilemapCollider2D))
             {
-                
+                jumpT = 1;
             }
+        
+    if(playerPosition.position.y > transform.position.y +2)
+            {
+             jump();   
+            }
+        
 
 
     }
+        else
+        {
+            rb.linearVelocityX = 0;
+        }
 
                 
 
@@ -165,5 +180,16 @@ public class redSlimeScript : MonoBehaviour
             IsTouchingRedSlime = false;
         }
         return IsTouchingRedSlime;
+    }
+    public void jump()
+    {
+        if(jumpT > 0)
+        {
+        rb.linearVelocityY = jumpPower;
+        animator.SetBool("IsJumping", true);   
+        jumpT -= 1;         
+        }
+
+
     }
 }
