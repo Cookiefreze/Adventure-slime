@@ -37,7 +37,7 @@ circleCollider2D.GetContacts(nearbyColliders);
 
                 float force = Mathf.Lerp(2f*knockBackForce, 8f*knockBackForce, closeness);
 
-            redSlime.StartCoroutine(redSlime.damage(eatDamage));
+            redSlime.damage(eatDamage);
                 redSlime.knockBack(force,dir,stunTime);
             }
         }

@@ -191,17 +191,15 @@ public class redSlimeScript : MonoBehaviour
     }
 
 
-    public IEnumerator damage(float Hp)
+    public void damage(float Hp)
     {
-        if(IsDead) yield break;
         Health -= Hp;
         if (Health <= 0)
         {
             animator.SetTrigger("Die");
             animator.SetBool("IsDead",true);
             
-        yield return new WaitForSeconds(2f);
-            Destroy(gameObject);
+            Destroy(gameObject, animator.GetCurrentAnimatorClipInfo(0).Length);
         }
     }
     public bool check()
