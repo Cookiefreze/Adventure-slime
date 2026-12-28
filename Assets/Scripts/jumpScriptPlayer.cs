@@ -61,7 +61,7 @@ public class jumpScriptPlayer : MonoBehaviour
 
     public void touchGrass()
     {
-        if (logicScript.IsGrounded(collider2D) && rb.linearVelocityY <= 0.01f)
+        if (logicScript.IsGrounded(collider2D))
 {
         jumpT = 1;
             animator.SetBool("IsOnGround",true);

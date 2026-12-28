@@ -131,10 +131,6 @@ DashAttackCol.GetContacts(contacts);
         logicScript.attackFunc(attackDamage/2, knockbackForce,
                                DashAttackCol, _target, stunTime);
     }
-            if (DashAttackCol.TryGetComponent(out IDamageable target))
-                {
-                    dashattack(target);
-                }
     }
 
             

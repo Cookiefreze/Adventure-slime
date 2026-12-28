@@ -65,7 +65,7 @@ public class redSlimeScript : MonoBehaviour, IDamageable
         Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
         if(IsDead) return;
-    if (logicScript.IsGrounded(redSlimeCollider) && rb.linearVelocityY <= 0.01f)
+    if (logicScript.IsGrounded(redSlimeCollider))
     {
         jumpT = 1;
         if(stun <= 0)
