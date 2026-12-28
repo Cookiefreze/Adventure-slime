@@ -19,7 +19,7 @@ public class redSlimeScript : MonoBehaviour
     public float speed = 3;
     public Rigidbody2D playerRb;
     public Collider2D redSlimeCollider;
-    public float redHealth =2;
+    public float Health = 4;
     public bool IsTouchingRedSlime = false;
     public groundscript groundscript;
     public redSlimeScript redSlimeScripts;
@@ -178,8 +178,8 @@ public class redSlimeScript : MonoBehaviour
     public IEnumerator damage(float Hp)
     {
         if(IsDead) yield break;
-        redHealth -= Hp;
-        if (redHealth <= 0)
+        Health -= Hp;
+        if (Health <= 0)
         {
             animator.SetTrigger("Die");
             animator.SetBool("IsDead",true);

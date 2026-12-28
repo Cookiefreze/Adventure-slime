@@ -5,7 +5,7 @@ public class eatScript : MonoBehaviour
 
 {
     public CircleCollider2D circleCollider2D;
-    public float eatDamage = 1;
+    public float eatDamage = 2;
     public float knockBackForce;
 
 
@@ -24,8 +24,9 @@ circleCollider2D.GetContacts(nearbyColliders);
                 col.GetComponent<redSlimeScript>();
             if (redSlime != null)
             {
-                Vector2 offset = transform.position - col.transform.position;
-                float distance = offset.magnitude;
+                Vector2 offset =  col.transform.position-transform.position;
+                float distance = Vector2.Distance(transform.position,
+    col.ClosestPoint(transform.position));
                 Vector2 dir = offset.normalized;
                 float circleRadius = circleCollider2D.radius * Mathf.Max(
         Mathf.Abs(circleCollider2D.transform.lossyScale.x),
@@ -34,9 +35,8 @@ circleCollider2D.GetContacts(nearbyColliders);
 
                 float force = Mathf.Lerp(2f*knockBackForce, 8f*knockBackForce, closeness);
 
-                redSlime.damage(eatDamage);
+            redSlime.StartCoroutine(redSlime.damage(eatDamage));
                 redSlime.knockBack(force,dir);
-                return;
             }
         }
     }
