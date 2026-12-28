@@ -41,7 +41,6 @@ public class redSlimeScript : MonoBehaviour
     void Start()
     {
         playerPosition = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
-        playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
         slimeScript = GameObject.FindGameObjectWithTag("Player").GetComponent<Slime>();
         playerPosition = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
         playerRb = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
@@ -55,7 +54,10 @@ public class redSlimeScript : MonoBehaviour
 
     // Update is called once per frame
     void Update()
+
     {
+        playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
+
         if(IsDead) return;
     if (redSlimeCollider.IsTouching(tilemapCollider2D))
     {
@@ -194,6 +196,7 @@ public class redSlimeScript : MonoBehaviour
 
     public void damage(float Hp)
     {
+        if(IsDead) return;
         Health -= Hp;
         if (Health <= 0)
         {
