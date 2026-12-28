@@ -6,6 +6,7 @@ public class eatScript : MonoBehaviour
 {
     public CircleCollider2D circleCollider2D;
     public float eatDamage = 1;
+    public float knockBackForce;
 
 
     void Start()
@@ -31,9 +32,10 @@ circleCollider2D.GetContacts(nearbyColliders);
         Mathf.Abs(circleCollider2D.transform.lossyScale.y));
             float closeness = 1f - Mathf.Clamp01(distance / circleRadius);
 
-                float power = 
+                float force = Mathf.Lerp(2f*knockBackForce, 8f*knockBackForce, closeness);
+
                 redSlime.damage(eatDamage);
-                redSlime.knockBack(2,dir)
+                redSlime.knockBack(force,dir);
                 return;
             }
         }
