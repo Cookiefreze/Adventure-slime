@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Globalization;
 using System.Security.Cryptography;
 using JetBrains.Annotations;
 using NUnit.Framework;
@@ -198,7 +199,7 @@ public class redSlimeScript : MonoBehaviour
         {
             animator.SetTrigger("Die");
             animator.SetBool("IsDead",true);
-            
+            rb.linearVelocityX = 0;
             Destroy(gameObject, animator.GetCurrentAnimatorClipInfo(0).Length);
         }
     }
@@ -224,10 +225,11 @@ public class redSlimeScript : MonoBehaviour
         }
     
     }
-    public void knockBack(float knockBackRange,Vector2 location, float stunTime)
+    public void knockBack(float knockBackRange,Vector2 dir, float stunTime)
     {
-        rb.linearVelocity = knockBackRange * location;
+        rb.linearVelocity = knockBackRange * dir;
         isStunend = true;
         stun = stunTime;
+
     }
 }
