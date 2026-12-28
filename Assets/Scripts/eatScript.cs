@@ -1,5 +1,6 @@
 using UnityEngine;
-using System.Collections.Generic; 
+using System.Collections.Generic;
+using System;
 
 public class eatScript : MonoBehaviour
 
@@ -7,6 +8,7 @@ public class eatScript : MonoBehaviour
     public CircleCollider2D circleCollider2D;
     public float eatDamage = 2;
     public float knockBackForce;
+    [SerializeField] float stunTime = 1;
 
 
     void Start()
@@ -36,7 +38,7 @@ circleCollider2D.GetContacts(nearbyColliders);
                 float force = Mathf.Lerp(2f*knockBackForce, 8f*knockBackForce, closeness);
 
             redSlime.StartCoroutine(redSlime.damage(eatDamage));
-                redSlime.knockBack(force,dir);
+                redSlime.knockBack(force,dir,stunTime);
             }
         }
     }

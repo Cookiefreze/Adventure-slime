@@ -33,6 +33,9 @@ public class redSlimeScript : MonoBehaviour
     public float redSlimeAttackcooldown = 2;
     public float currentAttackcooldown;
     bool IsDead;
+    bool isStunend;
+    float stun;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -53,6 +56,21 @@ public class redSlimeScript : MonoBehaviour
     void Update()
     {
         if(IsDead) return;
+    if (redSlimeCollider.IsTouching(tilemapCollider2D))
+    {
+        jumpT = 1;
+        if(stun <= 0)
+        {
+        isStunend = false;
+        }
+        else
+        {
+            stun -= Time.deltaTime;
+        }
+    }
+        if(isStunend) return;
+
+
         if(rb.linearVelocityX > 0 || rb.linearVelocityX <0)
         {
             animator.SetBool("IsMoving",true);
@@ -76,7 +94,7 @@ public class redSlimeScript : MonoBehaviour
         {
             currentAttackcooldown -= Time.deltaTime;
         }
-
+            
 
         // else
         // {
@@ -106,6 +124,7 @@ public class redSlimeScript : MonoBehaviour
     
 {
             if(IsDead) return;
+            if(isStunend) return;
 
 
     // Directly checks if the external searchZone is touching the player
@@ -121,10 +140,7 @@ public class redSlimeScript : MonoBehaviour
             rb.linearVelocityX = -1 * speed;
             transform.rotation = Quaternion.Euler(0, -180, 0);
         }
-            if (redSlimeCollider.IsTouching(tilemapCollider2D))
-            {
-                jumpT = 1;
-            }
+
         
     if(playerPosition.position.y > transform.position.y +2)
             {
@@ -210,8 +226,10 @@ public class redSlimeScript : MonoBehaviour
         }
     
     }
-    public void knockBack(float knockBackRange,Vector2 location)
+    public void knockBack(float knockBackRange,Vector2 location, float stunTime)
     {
         rb.linearVelocity = knockBackRange * location;
+        isStunend = true;
+        stun = stunTime;
     }
 }
