@@ -1,5 +1,10 @@
+using System.Collections;
 using System.Security.Cryptography;
+using JetBrains.Annotations;
+using NUnit.Framework;
 using Unity.Mathematics;
+using Unity.ProjectAuditor.Editor;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.Timeline;
@@ -24,9 +29,13 @@ public class redSlimeScript : MonoBehaviour
     public TilemapCollider2D tilemapCollider2D;
     public int jumpT = 1;
     public float jumpPower = 15f;
+    public bool IsPlayerImmune;
+    public float redSlimeAttackcooldown = 2;
+    public float currentAttackcooldown;
+    bool IsDead;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
-    {        
+    {
         playerPosition = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
         playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
         slimeScript = GameObject.FindGameObjectWithTag("Player").GetComponent<Slime>();
@@ -43,6 +52,7 @@ public class redSlimeScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(IsDead) return;
         if(rb.linearVelocityX > 0 || rb.linearVelocityX <0)
         {
             animator.SetBool("IsMoving",true);
@@ -50,6 +60,21 @@ public class redSlimeScript : MonoBehaviour
         else
         {
             animator.SetBool("IsMoving",false);
+        }
+    if(redSlimeCollider.IsTouching(playerCollider))
+    {
+        IsPlayerImmune = slimeScript.IsImmune;
+        jumpScriptPlayer.touchGrass();
+        
+        if(IsPlayerImmune == false && currentAttackcooldown <= 0)
+            {
+        slimeScript.damage(1);
+            }
+            currentAttackcooldown = redSlimeAttackcooldown;
+            }
+    if(currentAttackcooldown > 0)
+        {
+            currentAttackcooldown -= Time.deltaTime;
         }
 
 
@@ -80,18 +105,9 @@ public class redSlimeScript : MonoBehaviour
     void FixedUpdate()
     
 {
-                    if(redSlimeCollider.IsTouching(playerCollider))
-            {
-                //  groundscript.IsPlayerOnGround(true);
-                jumpScriptPlayer.touchGrass();
+            if(IsDead) return;
 
-                                    
 
-            
-        
-        slimeScript.health -= 1;
-
-            }
     // Directly checks if the external searchZone is touching the player
     if (searchZone.IsTouching(playerCollider))
     {
@@ -159,13 +175,16 @@ public class redSlimeScript : MonoBehaviour
     }
 
 
-    public void damage()
+    public IEnumerator damage(float Hp)
     {
-        redHealth -= 1;
+        if(IsDead) yield break;
+        redHealth -= Hp;
         if (redHealth <= 0)
         {
             animator.SetTrigger("Die");
             animator.SetBool("IsDead",true);
+            
+        yield return new WaitForSeconds(2f);
             Destroy(gameObject);
         }
     }
@@ -189,7 +208,10 @@ public class redSlimeScript : MonoBehaviour
         animator.SetBool("IsJumping", true);   
         jumpT -= 1;         
         }
-
-
+    
+    }
+    public void knockBack(float knockBackRange,Vector2 location)
+    {
+        rb.linearVelocity = knockBackRange * location;
     }
 }

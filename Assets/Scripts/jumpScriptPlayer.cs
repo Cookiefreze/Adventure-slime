@@ -48,6 +48,7 @@ public class jumpScriptPlayer : MonoBehaviour
                 animator.SetBool("IsOnGround",false);
         }
             // set Velocity Y for animation
+        
                 animator.SetFloat("VelocityY", rb.linearVelocityY);
     }
        public void setJumpState(){

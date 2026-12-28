@@ -1,8 +1,11 @@
 using System;
 using System.Collections;
+using JetBrains.Annotations;
+using Sirenix.OdinInspector.Editor.Examples;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime;
+using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -25,6 +28,11 @@ public class Slime : MonoBehaviour
     public float Spd = 1;
     public InputActionReference dash;
     public float dashing;
+    public bool IsImmune = false;
+    public float dashSpeed = 15;
+    public float dashDuration = 0.35f;
+    public float immunity;
+    
 
 
     void Start()
@@ -37,12 +45,9 @@ public class Slime : MonoBehaviour
     void Update()
     
     {
-
-
-
         if (eat.action.WasPressedThisFrame())
         {
-            if(eatCd <= 0)
+            if(eatCd <= 0 && dashing <= 0)
             {
             animator.SetTrigger("eat");
             eatScript.attack();   
@@ -55,21 +60,23 @@ public class Slime : MonoBehaviour
         {
             animator.SetBool("IsEating",false);
         }
-        if(rb.linearVelocityX < 0)
+        _moveDirection = move.action.ReadValue<Vector2>().x;
+        // MOVE
+        if(_moveDirection < 0)
         {
             transform.rotation = Quaternion.Euler(transform.rotation.x,-180,transform.rotation.z);
             _dir = -1;
             
         }
-        else if(rb.linearVelocityX > 0)
+        else if(_moveDirection > 0)
         {
             transform.rotation = Quaternion.Euler(transform.rotation.x,0,transform.rotation.z);
             _dir = 1;
 
         }
 
-        _moveDirection = move.action.ReadValue<Vector2>().x;
-        if(dash.action.WasPressedThisFrame())
+        // DASH
+        if(dash.action.WasPressedThisFrame() && dashing <= 0)
         {
             Dash();
         }
@@ -77,14 +84,28 @@ public class Slime : MonoBehaviour
         if(dashing > 0)
         {
             dashing -= Time.deltaTime;
+        if(dashing <= 0.1)
+        {
+            rb.linearVelocityX = 0;
+            animator.SetTrigger("DashEnd");
         }
-        if(dashing <= 0.05)
+            else
+        rb.linearVelocityY = 0;        
+        }
+        else if(rb.linearVelocityX > 20)
         {
             rb.linearVelocityX = 0;
         }
-  
-        
- 
+        // IMMUNITY
+        if(immunity > 0)
+        {
+            IsImmune = true;
+            immunity -= Time.deltaTime;
+        }
+        else
+        {
+            IsImmune = false;
+        }
          }
 
 
@@ -102,7 +123,6 @@ public class Slime : MonoBehaviour
         if(dashing <= 0 && knocked == false)
         {
             Move();
-
         }
 
         
@@ -129,17 +149,22 @@ rb.linearVelocityX += _moveDirection * moveSpeed/5*Time.deltaTime;
     }
     void Dash()
     {
-        rb.linearVelocityX = 10*_dir;
-        dashing = 1f;
+        rb.linearVelocityX = dashSpeed*_dir;
+        dashing = dashDuration;
+        immunity = dashDuration;
+        animator.SetTrigger("Dash");
+
 
     }
- 
+ public void damage(float damage)
+    {
+        health -= damage;
+        animator.SetTrigger("IsHurt");
+        immunity = 2;
+    }
     void LateUpdate()
     {
 
     }
-
-    
-
 
 }

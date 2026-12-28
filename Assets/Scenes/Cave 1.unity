@@ -1768,6 +1768,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87dd13c6fa73845ef869883f08119cfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!95 &1570373374 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2148905280978695334, guid: d52bdea14e27746048bfc356013f3c42, type: 3}
+  m_PrefabInstance: {fileID: 3367731466573336770}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1622679645
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2395,6 +2400,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 6333242793365486493, guid: d52bdea14e27746048bfc356013f3c42, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 1570373374}
+    - target: {fileID: 6333242793365486493, guid: d52bdea14e27746048bfc356013f3c42, type: 3}
       propertyPath: mapLimit
       value: 
       objectReference: {fileID: 1631329844}
@@ -2406,6 +2415,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 171018108}
+    - target: {fileID: 8524657631743099752, guid: d52bdea14e27746048bfc356013f3c42, type: 3}
+      propertyPath: dash
+      value: 
+      objectReference: {fileID: -2177365128773366943, guid: 5a0c9a883eca74b50a027027b5b70c40, type: 3}
     - target: {fileID: 8810704013148758868, guid: d52bdea14e27746048bfc356013f3c42, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.25

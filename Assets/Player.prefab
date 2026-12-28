@@ -67,8 +67,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.02, y: 0}
-  m_Radius: 0.29
+  m_Offset: {x: 0.03, y: 0}
+  m_Radius: 0.25
 --- !u!114 &7492961162433457349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82,6 +82,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   attackRange: 1.5
+  collider2D: {fileID: 3714564009393355556}
 --- !u!1 &5910896053424230557
 GameObject:
   m_ObjectHideFlags: 0
@@ -265,12 +266,17 @@ MonoBehaviour:
   eat: {fileID: 3858121018088969648, guid: 5a0c9a883eca74b50a027027b5b70c40, type: 3}
   health: 5
   eatScript: {fileID: 7492961162433457349}
-  rigidbody2D: {fileID: 497233347429194003}
-  knock: 0
+  knocked: 0
   _dir: 0
   deathScript: {fileID: 6333242793365486493}
   eatCd: 0
   Spd: 1
+  dash: {fileID: 0}
+  dashing: 0
+  IsImmune: 0
+  dashSpeed: 15
+  dashDuration: 0.35
+  immunity: 0
 --- !u!114 &5469291702933211644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352,8 +358,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6ce9b6fc64ad4b18b0f138da872d3f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  PlhighestPoint: 18
-  PlLowestPoint: -2
   animator: {fileID: 2148905280978695334}
   rb: {fileID: 497233347429194003}
   playerScript: {fileID: 8524657631743099752}
+  collider2D: {fileID: 0}
+  mapLimit: {fileID: 0}
