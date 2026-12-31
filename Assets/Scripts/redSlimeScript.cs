@@ -15,7 +15,6 @@ public class redSlimeScript : MonoBehaviour
     public Collider2D searchZone;
     public Rigidbody2D rb;
     public Transform playerPosition;
-    public Collider2D playerCollider;
     public Slime slimeScript;
     public float speed = 3;
     public Rigidbody2D playerRb;
@@ -31,11 +30,12 @@ public class redSlimeScript : MonoBehaviour
     public int jumpT = 1;
     public float jumpPower = 15f;
     public bool IsPlayerImmune;
-    public float redSlimeAttackcooldown = 2;
+    public float redSlimeAttackcooldown = 0.5f;
     public float currentAttackcooldown;
     bool IsDead;
     bool isStunend;
     float stun;
+    public float knockBackForce = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,6 +48,7 @@ public class redSlimeScript : MonoBehaviour
         groundscript = GameObject.FindAnyObjectByType<groundscript>().GetComponent<groundscript>();
         jumpScriptPlayer = GameObject.FindGameObjectWithTag("Player").GetComponent<jumpScriptPlayer>();
         tilemapCollider2D = GameObject.FindGameObjectWithTag("Ground").GetComponent<TilemapCollider2D>();
+        
 
 
     }
@@ -56,7 +57,7 @@ public class redSlimeScript : MonoBehaviour
     void Update()
 
     {
-        playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
+        Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
         if(IsDead) return;
     if (redSlimeCollider.IsTouching(tilemapCollider2D))
@@ -89,7 +90,7 @@ public class redSlimeScript : MonoBehaviour
         
         if(IsPlayerImmune == false && currentAttackcooldown <= 0)
             {
-        slimeScript.damage(1);
+        attack();
             }
             currentAttackcooldown = redSlimeAttackcooldown;
             }
@@ -126,6 +127,8 @@ public class redSlimeScript : MonoBehaviour
     void FixedUpdate()
     
 {
+        Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
+
             if(IsDead) return;
             if(isStunend) return;
 
@@ -208,6 +211,8 @@ public class redSlimeScript : MonoBehaviour
     }
     public bool check()
     {
+        Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
+
         if (redSlimeCollider.IsTouching(playerCollider))
         {
             IsTouchingRedSlime = true;
@@ -234,5 +239,22 @@ public class redSlimeScript : MonoBehaviour
         isStunend = true;
         stun = stunTime;
 
+    }
+    public void attack()
+    {
+        Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
+
+        slimeScript.damage(1);
+
+        Vector2 offset =  playerCollider.transform.position-transform.parent.position;
+                float distance = Vector2.Distance(transform.position,
+    playerCollider.ClosestPoint(transform.position));
+                Vector2 dir = (offset + new Vector2(0,2)).normalized;
+
+        float circleRadius = redSlimeCollider.bounds.extents.x;
+            float closeness = 1f - Mathf.Clamp01(distance / circleRadius);
+
+                float force = Mathf.Lerp(2*knockBackForce, 8*knockBackForce, closeness);
+    slimeScript.knockBack(force,dir,3);
     }
 }

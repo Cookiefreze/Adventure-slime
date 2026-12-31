@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using JetBrains.Annotations;
+using NUnit.Framework;
 using Sirenix.OdinInspector.Editor.Examples;
 using Unity.Mathematics;
 using Unity.VisualScripting;
@@ -32,6 +33,8 @@ public class Slime : MonoBehaviour
     public float dashSpeed = 15;
     public float dashDuration = 0.35f;
     public float immunity;
+    bool isStunend =false;
+    float stun;
     
 
 
@@ -45,6 +48,20 @@ public class Slime : MonoBehaviour
     void Update()
     
     {
+        if(stun >0)
+        {
+            isStunend = true;
+        }
+        if(isStunend)
+        {
+            stun -= Time.deltaTime;
+            if(stun <= 0)
+            {
+                isStunend = false;
+            }
+        return;
+            
+        }
         if (eat.action.WasPressedThisFrame())
         {
             if(eatCd <= 0 && dashing <= 0)
@@ -112,6 +129,7 @@ public class Slime : MonoBehaviour
     private void FixedUpdate()
 
     {
+        if(isStunend) return;
         //    rb.MoveRotation(Mathf.MoveTowardsAngle(
         // rb.rotation,
         // 0f,
@@ -158,9 +176,18 @@ rb.linearVelocityX += _moveDirection * moveSpeed/5*Time.deltaTime;
     }
  public void damage(float damage)
     {
+        if(isStunend) return;
         health -= damage;
         animator.SetTrigger("IsHurt");
         immunity = 2;
+
+    }
+public void knockBack(float knockBackRange, Vector2 dir, float stunTime)
+    {
+        if(isStunend) return;
+        rb.linearVelocity = knockBackRange * dir;
+        isStunend = true;
+        stun = stunTime;    
     }
     void LateUpdate()
     {
