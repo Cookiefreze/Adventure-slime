@@ -1960,7 +1960,7 @@ Transform:
   m_GameObject: {fileID: 1903588941}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -71.8, y: -11.7, z: 0}
+  m_LocalPosition: {x: -71.8, y: -14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2421,9 +2421,37 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 1570373369}
+    - target: {fileID: 5357710648368528571, guid: be167bcc4d8c64e9fafa6d66757808d2, type: 3}
+      propertyPath: m_CameraType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154672791613369374, guid: be167bcc4d8c64e9fafa6d66757808d2, type: 3}
+      propertyPath: m_ClearFlags
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154672791613369374, guid: be167bcc4d8c64e9fafa6d66757808d2, type: 3}
+      propertyPath: orthographic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6154672791613369374, guid: be167bcc4d8c64e9fafa6d66757808d2, type: 3}
       propertyPath: orthographic size
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154672791613369374, guid: be167bcc4d8c64e9fafa6d66757808d2, type: 3}
+      propertyPath: m_NormalizedViewPortRect.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154672791613369374, guid: be167bcc4d8c64e9fafa6d66757808d2, type: 3}
+      propertyPath: m_NormalizedViewPortRect.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154672791613369374, guid: be167bcc4d8c64e9fafa6d66757808d2, type: 3}
+      propertyPath: m_NormalizedViewPortRect.width
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154672791613369374, guid: be167bcc4d8c64e9fafa6d66757808d2, type: 3}
+      propertyPath: m_NormalizedViewPortRect.height
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

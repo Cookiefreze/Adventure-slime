@@ -9,7 +9,7 @@ using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
-public class Slime : MonoBehaviour
+public class Slime : MonoBehaviour, IDamageable
 {
     public Rigidbody2D rb;
     public float moveSpeed;
@@ -34,6 +34,7 @@ public class Slime : MonoBehaviour
     public float immunity;
     bool isStunend =false;
     float stun;
+    [SerializeField] Collider2D DashAttackCol;
     
 
 
@@ -102,11 +103,15 @@ public class Slime : MonoBehaviour
             dashing -= Time.deltaTime;
         if(dashing <= 0.1)
         {
+            
             rb.linearVelocityX = 0;
             animator.SetTrigger("DashEnd");
         }
             else
-        rb.linearVelocityY = 0;        
+            {
+            
+        rb.linearVelocityY = 0;  }
+
         }
         else if(rb.linearVelocityX > 20)
         {

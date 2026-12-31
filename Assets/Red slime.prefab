@@ -215,7 +215,7 @@ MonoBehaviour:
   IsPlayerImmune: 0
   redSlimeAttackcooldown: 0.5
   currentAttackcooldown: 0
-  knockBackForce: 4
+  knockBackForce: 8
 --- !u!1 &3378940508030471965
 GameObject:
   m_ObjectHideFlags: 0

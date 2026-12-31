@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.Timeline;
 
-public class redSlimeScript : MonoBehaviour
+public class redSlimeScript : MonoBehaviour, IDamageable
 {
     public Collider2D searchZone;
     public Rigidbody2D rb;
@@ -92,6 +92,10 @@ public class redSlimeScript : MonoBehaviour
         attack();
             }
             currentAttackcooldown = redSlimeAttackcooldown;
+        if(slimeScript.dashing > 0.1f)
+            {
+                
+            }
             }
     if(currentAttackcooldown > 0)
         {
@@ -196,10 +200,10 @@ public class redSlimeScript : MonoBehaviour
     }
 
 
-    public void damage(float Hp)
+    public void damage(float damage)
     {
         if(IsDead) return;
-        Health -= Hp;
+        Health -= damage;
         if (Health <= 0)
         {
             animator.SetTrigger("Die");
