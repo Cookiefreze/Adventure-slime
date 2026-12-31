@@ -14,13 +14,10 @@ public class LogicScript : MonoBehaviour
     {
         
     }
-public void attack(float attackForce,Collider2D myCollider, Collider2D col,float stunTime, ScriptableObject scriptableObject)
+public void attackFunc( float damage,float knockBackForce,Collider2D myCollider, IDamageable target,float stunTime)
     {
-        
-            redSlimeScript redSlime =
-                col.GetComponent<redSlimeScript>();
-            if (redSlime != null)
-            {
+Component component = (Component)target;
+Collider2D col = component.GetComponent<Collider2D>();
                 Vector2 offset =  col.transform.position-transform.parent.position;
                 float distance = Vector2.Distance(transform.position,
     col.ClosestPoint(transform.position));
@@ -30,8 +27,8 @@ public void attack(float attackForce,Collider2D myCollider, Collider2D col,float
             float closeness = 1f - Mathf.Clamp01(distance / circleRadius);
 
                 float force = Mathf.Lerp(2, 8, closeness);
-
-                redSlime.knockBack(attackForce*force,dir,stunTime);
-                }
+                target.damage(damage);
+                target.knockBack(knockBackForce*force,dir,stunTime);
+                
     }
 }

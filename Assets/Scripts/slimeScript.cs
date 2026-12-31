@@ -9,7 +9,7 @@ using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
-public class Slime : MonoBehaviour, IDamageable
+public class Slime : MonoBehaviour
 {
     public Rigidbody2D rb;
     public float moveSpeed;
@@ -34,12 +34,18 @@ public class Slime : MonoBehaviour, IDamageable
     public float immunity;
     bool isStunend =false;
     float stun;
+    float knockbackForce =1;
+    float attackDamage = 2;
+    float stunTime = 0.05f;
     [SerializeField] Collider2D DashAttackCol;
+    public LogicScript logicScript;
     
 
 
     void Start()
     {
+    logicScript = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
+
         
     }
 
@@ -67,7 +73,7 @@ public class Slime : MonoBehaviour, IDamageable
             if(eatCd <= 0 && dashing <= 0)
             {
             animator.SetTrigger("eat");
-            eatScript.attack();   
+            eatScript.attack(attackDamage,knockbackForce,stunTime);   
             animator.SetBool("IsEating",true);
             eatCd =0.4f;            
             }
@@ -109,6 +115,11 @@ public class Slime : MonoBehaviour, IDamageable
         }
             else
             {
+            if (DashAttackCol.TryGetComponent(out IDamageable target))
+                {
+                    dashattack(target);
+                }
+
             
         rb.linearVelocityY = 0;  }
 
@@ -192,6 +203,10 @@ public void knockBack(float knockBackRange, Vector2 dir, float stunTime)
         rb.linearVelocity = knockBackRange * dir;
         isStunend = true;
         stun = stunTime;    
+    }
+void dashattack(IDamageable target)
+    {
+        logicScript.attackFunc(attackDamage,knockbackForce,DashAttackCol,target,stunTime);
     }
     void LateUpdate()
     {

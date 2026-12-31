@@ -7,42 +7,24 @@ public class eatScript : MonoBehaviour
 
 {
     public CircleCollider2D circleCollider2D;
-    public float eatDamage = 2;
-    public float knockBackForce = 2;
-    [SerializeField] float stunTime = 0.05f;
+    public LogicScript logicScript;
 
 
     void Start()
     {
+        logicScript = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
     }
-    public void attack()
+    public void attack(float damage, float knockBackForce,float stunTime)
     {
-        List<Collider2D> nearbyColliders = new List<Collider2D>();
-circleCollider2D.GetContacts(nearbyColliders);
-
-        foreach (Collider2D col in nearbyColliders)
+    if (circleCollider2D.TryGetComponent(out IDamageable target))
         {
-
-            redSlimeScript redSlime =
-                col.GetComponent<redSlimeScript>();
-            if (redSlime != null)
-            {
-                Vector2 offset =  col.transform.position-transform.parent.position;
-                float distance = Vector2.Distance(transform.position,
-    col.ClosestPoint(transform.position));
-                Vector2 dir = (offset + new Vector2(0,2)).normalized;
-
-                float circleRadius = circleCollider2D.radius * Mathf.Max(
-        Mathf.Abs(circleCollider2D.transform.lossyScale.x),
-        Mathf.Abs(circleCollider2D.transform.lossyScale.y));
-            float closeness = 1f - Mathf.Clamp01(distance / circleRadius);
-
-                float force = Mathf.Lerp(2*knockBackForce, 8*knockBackForce, closeness);
-
-            redSlime.damage(eatDamage);
-                redSlime.knockBack(force,dir,stunTime);
-            }
+            logicScript.attackFunc(damage,knockBackForce,circleCollider2D,target,stunTime);
         }
+
+
+
+            
+        
     }
 }
 
