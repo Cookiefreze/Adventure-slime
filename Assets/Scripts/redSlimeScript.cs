@@ -4,7 +4,6 @@ using System.Security.Cryptography;
 using JetBrains.Annotations;
 using NUnit.Framework;
 using Unity.Mathematics;
-using Unity.ProjectAuditor.Editor;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -35,7 +34,7 @@ public class redSlimeScript : MonoBehaviour
     bool IsDead;
     bool isStunend;
     float stun;
-    public float knockBackForce = 1;
+    public float knockBackForce =8;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -246,7 +245,7 @@ public class redSlimeScript : MonoBehaviour
 
         slimeScript.damage(1);
 
-        Vector2 offset =  playerCollider.transform.position-transform.parent.position;
+        Vector2 offset =  playerCollider.transform.position-transform.position;
                 float distance = Vector2.Distance(transform.position,
     playerCollider.ClosestPoint(transform.position));
                 Vector2 dir = (offset + new Vector2(0,2)).normalized;
@@ -254,7 +253,7 @@ public class redSlimeScript : MonoBehaviour
         float circleRadius = redSlimeCollider.bounds.extents.x;
             float closeness = 1f - Mathf.Clamp01(distance / circleRadius);
 
-                float force = Mathf.Lerp(2*knockBackForce, 8*knockBackForce, closeness);
-    slimeScript.knockBack(force,dir,3);
+                float force = Mathf.Lerp(2, 8, closeness);
+    slimeScript.knockBack(knockBackForce*force,dir,0.4f);
     }
 }

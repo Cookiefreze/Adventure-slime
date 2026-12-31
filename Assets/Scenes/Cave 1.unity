@@ -366,6 +366,10 @@ PrefabInstance:
       propertyPath: playerPosition
       value: 
       objectReference: {fileID: 1570373369}
+    - target: {fileID: 8755928511634265505, guid: 96b093e6ae5674e568da71995c1a36bf, type: 3}
+      propertyPath: currentAttackcooldown
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -198,12 +198,11 @@ MonoBehaviour:
   searchZone: {fileID: 8370633422329164352}
   rb: {fileID: 9015443678546204268}
   playerPosition: {fileID: 0}
-  playerCollider: {fileID: 0}
   slimeScript: {fileID: 0}
   speed: 3
   playerRb: {fileID: 0}
   redSlimeCollider: {fileID: 0}
-  redHealth: 2
+  Health: 4
   IsTouchingRedSlime: 0
   groundscript: {fileID: 0}
   redSlimeScripts: {fileID: 0}
@@ -213,6 +212,10 @@ MonoBehaviour:
   tilemapCollider2D: {fileID: 0}
   jumpT: 1
   jumpPower: 15
+  IsPlayerImmune: 0
+  redSlimeAttackcooldown: 0.5
+  currentAttackcooldown: 0
+  knockBackForce: 4
 --- !u!1 &3378940508030471965
 GameObject:
   m_ObjectHideFlags: 0
