@@ -3,6 +3,8 @@ using UnityEngine.Timeline;
 
 public class LogicScript : MonoBehaviour
 {
+        [SerializeField] private LayerMask groundLayer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,4 +33,12 @@ Collider2D col = component.GetComponent<Collider2D>();
                 target.knockBack(knockBackForce*force,dir,stunTime);
                 
     }
+public bool IsGrounded(Collider2D collider2D)
+{
+    ContactFilter2D filter = new ContactFilter2D();
+    filter.SetLayerMask(groundLayer);
+    filter.SetNormalAngle(45f, 135f); // floor only
+
+    return collider2D.IsTouching(filter);
+}
 }

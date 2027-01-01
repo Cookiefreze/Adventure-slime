@@ -10,6 +10,10 @@ public class jumpScriptPlayer : MonoBehaviour
         public float jumpPower = 20f;
         public Rigidbody2D rb;
         public Animator animator;
+        [SerializeField] Collider2D collider2D;
+        public LogicScript logicScript;
+
+
 
 
 
@@ -54,10 +58,15 @@ public class jumpScriptPlayer : MonoBehaviour
        public void setJumpState(){
         animator.SetTrigger("IsJumping");
     }
+
     public void touchGrass()
     {
+        if (logicScript.IsGrounded(collider2D) && rb.linearVelocityY <= 0.01f)
+{
         jumpT = 1;
             animator.SetBool("IsOnGround",true);
             TouchingGround = true;
     }
+}
+
 }

@@ -36,6 +36,7 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     float stun;
     public float knockBackForce =8;
     float immunity;
+    public LogicScript logicScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,6 +49,7 @@ public class redSlimeScript : MonoBehaviour, IDamageable
         groundscript = GameObject.FindAnyObjectByType<groundscript>().GetComponent<groundscript>();
         jumpScriptPlayer = GameObject.FindGameObjectWithTag("Player").GetComponent<jumpScriptPlayer>();
         tilemapCollider2D = GameObject.FindGameObjectWithTag("Ground").GetComponent<TilemapCollider2D>();
+        logicScript = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
         
 
 
@@ -63,7 +65,7 @@ public class redSlimeScript : MonoBehaviour, IDamageable
         Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
         if(IsDead) return;
-    if (redSlimeCollider.IsTouching(tilemapCollider2D))
+    if (logicScript.IsGrounded(redSlimeCollider) && rb.linearVelocityY <= 0.01f)
     {
         jumpT = 1;
         if(stun <= 0)
