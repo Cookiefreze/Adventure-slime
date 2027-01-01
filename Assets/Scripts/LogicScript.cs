@@ -18,9 +18,9 @@ public void attackFunc( float damage,float knockBackForce,Collider2D myCollider,
     {
 Component component = (Component)target;
 Collider2D col = component.GetComponent<Collider2D>();
-                Vector2 offset =  col.transform.position-transform.parent.position;
-                float distance = Vector2.Distance(transform.position,
-    col.ClosestPoint(transform.position));
+                Vector2 offset =  col.transform.position-myCollider.gameObject.transform.position;
+                float distance = Vector2.Distance(myCollider.gameObject.transform.position,
+    col.ClosestPoint(myCollider.transform.position));
                 Vector2 dir = (offset + new Vector2(0,2)).normalized;
 
             float circleRadius = myCollider.bounds.extents.x;

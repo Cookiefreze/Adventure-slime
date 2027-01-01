@@ -35,6 +35,7 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     bool isStunend;
     float stun;
     public float knockBackForce =8;
+    float immunity;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -54,8 +55,11 @@ public class redSlimeScript : MonoBehaviour, IDamageable
 
     // Update is called once per frame
     void Update()
-
     {
+        if(immunity > 0)
+        {
+            immunity -= Time.deltaTime;
+        }
         Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
         if(IsDead) return;
@@ -202,6 +206,8 @@ public class redSlimeScript : MonoBehaviour, IDamageable
 
     public void damage(float damage)
     {
+        if(immunity > 0) return;
+        immunity = 0.05f;
         if(IsDead) return;
         Health -= damage;
         if (Health <= 0)

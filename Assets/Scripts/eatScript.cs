@@ -16,10 +16,16 @@ public class eatScript : MonoBehaviour
     }
     public void attack(float damage, float knockBackForce,float stunTime)
     {
-    if (circleCollider2D.TryGetComponent(out IDamageable target))
-        {
-            logicScript.attackFunc(damage,knockBackForce,circleCollider2D,target,stunTime);
-        }
+        List<Collider2D> contacts = new List<Collider2D>();
+circleCollider2D.GetContacts(contacts);
+    foreach (Collider2D col in contacts)
+    {
+        if (col.GetComponent<Slime>() != null) continue; // skip the player
+        if (!col.TryGetComponent(out IDamageable target)) continue;
+
+        logicScript.attackFunc(damage, knockBackForce,
+                               circleCollider2D, target, stunTime);
+    }
 
 
 

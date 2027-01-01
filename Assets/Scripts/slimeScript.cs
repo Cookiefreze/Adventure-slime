@@ -9,6 +9,7 @@ using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using System.Collections.Generic;
 public class Slime : MonoBehaviour
 {
     public Rigidbody2D rb;
@@ -39,7 +40,7 @@ public class Slime : MonoBehaviour
     float stunTime = 0.05f;
     [SerializeField] Collider2D DashAttackCol;
     public LogicScript logicScript;
-    
+    List<Collider2D> dashAttackEnemyHit = new List<Collider2D>();
 
 
     void Start()
@@ -115,10 +116,26 @@ public class Slime : MonoBehaviour
         }
             else
             {
+            
+            List<Collider2D> contacts = new List<Collider2D>();
+DashAttackCol.GetContacts(contacts);
+    foreach (Collider2D col in contacts)
+    {
+                    if (!dashAttackEnemyHit.Contains(col))
+                    {
+        dashAttackEnemyHit.Add(col);       
+        if (col.GetComponent<Slime>() != null) continue; // skip the player
+        if (!col.TryGetComponent(out IDamageable _target)) continue;
+                    
+
+        logicScript.attackFunc(attackDamage/2, knockbackForce,
+                               DashAttackCol, _target, stunTime);
+    }
             if (DashAttackCol.TryGetComponent(out IDamageable target))
                 {
                     dashattack(target);
                 }
+    }
 
             
         rb.linearVelocityY = 0;  }
@@ -186,6 +203,7 @@ rb.linearVelocityX += _moveDirection * moveSpeed/5*Time.deltaTime;
         dashing = dashDuration;
         immunity = dashDuration;
         animator.SetTrigger("Dash");
+        dashAttackEnemyHit = new List<Collider2D>();
 
 
     }
