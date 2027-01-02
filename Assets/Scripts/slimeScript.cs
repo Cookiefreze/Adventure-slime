@@ -10,6 +10,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
+[NoAutoStaticsCleanup]
 public class Slime : MonoBehaviour
 {
     public Rigidbody2D rb;
@@ -20,27 +22,28 @@ public class Slime : MonoBehaviour
 
     public InputActionReference move;
     public InputActionReference eat;
-    public float health = 5;
+    public static float health = 5;
     public eatScript eatScript;
-    public bool knocked = false;
+    public static bool knocked = false;
     public float _dir;
     public deathScript deathScript;
-    public float eatCd = 0f;
-    public float Spd = 1;
+    public static float eatCd = 0f;
+    public static float Spd = 1;
     public InputActionReference dash;
     public float dashing;
-    public bool IsImmune = false;
-    public float dashSpeed = 15;
-    public float dashDuration = 0.35f;
+    public static bool IsImmune = false;
+    public static float dashSpeed = 15;
+    public static float dashDuration = 0.35f;
     public float immunity;
     bool isStunend =false;
     float stun;
-    float knockbackForce =1;
-    float attackDamage = 2;
-    float stunTime = 0.05f;
+    static float knockbackForce =1;
+    static float attackDamage = 2;
+    static float stunTime = 0.05f;
     [SerializeField] Collider2D DashAttackCol;
     public LogicScript logicScript;
     List<Collider2D> dashAttackEnemyHit = new List<Collider2D>();
+    float dashCd = 3;
 
 
     void Start()
@@ -129,7 +132,7 @@ DashAttackCol.GetContacts(contacts);
                     
 
         logicScript.attackFunc(attackDamage/2, knockbackForce,
-                               DashAttackCol, _target, stunTime);
+                               DashAttackCol, _target, stunTime/2);
     }
     }
 
@@ -225,6 +228,13 @@ void dashattack(IDamageable target)
     void LateUpdate()
     {
 
+    }
+public void revive()
+    {
+        LogicScript.spawn = false;
+        animator.Play("revive");
+        immunity = 3;
+        stun = animator.GetCurrentAnimatorClipInfo(0).Length;
     }
 
 }

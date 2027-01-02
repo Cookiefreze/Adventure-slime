@@ -64,7 +64,12 @@ public class redSlimeScript : MonoBehaviour, IDamageable
         }
         Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
-        if(IsDead) return;
+        if (IsDead)
+        {
+        rb.linearVelocityX = 0;
+        return;
+        }
+
     if (logicScript.IsGrounded(redSlimeCollider))
     {
         jumpT = 1;
@@ -90,7 +95,7 @@ public class redSlimeScript : MonoBehaviour, IDamageable
         }
     if(redSlimeCollider.IsTouching(playerCollider))
     {
-        IsPlayerImmune = slimeScript.IsImmune;
+        IsPlayerImmune = Slime.IsImmune;
         jumpScriptPlayer.touchGrass();
         
         if(IsPlayerImmune == false && currentAttackcooldown <= 0)
@@ -216,12 +221,14 @@ public class redSlimeScript : MonoBehaviour, IDamageable
         {
             animator.SetTrigger("Die");
             animator.SetBool("IsDead",true);
+            IsDead = true;
             rb.linearVelocityX = 0;
             Destroy(gameObject, animator.GetCurrentAnimatorClipInfo(0).Length);
         }
     }
     public bool check()
     {
+    
         Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
         if (redSlimeCollider.IsTouching(playerCollider))
@@ -236,6 +243,8 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     }
     public void jump()
     {
+                if(IsDead) return;
+
         if(jumpT > 0)
         {
         rb.linearVelocityY = jumpPower;
@@ -246,6 +255,8 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     }
     public void knockBack(float knockBackRange,Vector2 dir, float stunTime)
     {
+                if(IsDead) return;
+
         rb.linearVelocity = knockBackRange * dir;
         isStunend = true;
         stun = stunTime;
@@ -253,6 +264,8 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     }
     public void attack()
     {
+                if(IsDead) return;
+
         Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
         slimeScript.damage(1);

@@ -21,7 +21,7 @@ public class deathScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-            if(playerScript.health <= 0)
+            if(Slime.health <= 0)
             {
                 StartCoroutine(die());
             }
