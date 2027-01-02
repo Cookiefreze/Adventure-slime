@@ -58,6 +58,10 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     // Update is called once per frame
     void Update()
     {
+    if(rb.linearVelocityX > 20)
+        {
+            rb.linearVelocityX = 0;
+        }
         if(immunity > 0)
         {
             immunity -= Time.deltaTime;

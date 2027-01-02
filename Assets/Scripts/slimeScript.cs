@@ -43,7 +43,9 @@ public class Slime : MonoBehaviour
     [SerializeField] Collider2D DashAttackCol;
     public LogicScript logicScript;
     List<Collider2D> dashAttackEnemyHit = new List<Collider2D>();
-    float dashCd = 3;
+    static float dashCd = 2;
+    float currentDashCd;
+
 
 
     void Start()
@@ -103,9 +105,13 @@ public class Slime : MonoBehaviour
         }
 
         // DASH
-        if(dash.action.WasPressedThisFrame() && dashing <= 0)
+        if(dash.action.WasPressedThisFrame() && currentDashCd <= 0)
         {
             Dash();
+        }
+        else if(currentDashCd > 0)
+        {
+            currentDashCd -= Time.deltaTime;
         }
 
         if(dashing > 0)
@@ -198,6 +204,7 @@ rb.linearVelocityX += _moveDirection * moveSpeed/5*Time.deltaTime;
     }
     void Dash()
     {
+        currentDashCd = dashCd;
         rb.linearVelocityX = dashSpeed*_dir;
         dashing = dashDuration;
         immunity = dashDuration;
@@ -220,10 +227,6 @@ public void knockBack(float knockBackRange, Vector2 dir, float stunTime)
         rb.linearVelocity = knockBackRange * dir;
         isStunend = true;
         stun = stunTime;    
-    }
-void dashattack(IDamageable target)
-    {
-        logicScript.attackFunc(attackDamage,knockbackForce,DashAttackCol,target,stunTime);
     }
     void LateUpdate()
     {
