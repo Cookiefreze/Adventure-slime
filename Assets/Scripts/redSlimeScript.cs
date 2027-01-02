@@ -3,14 +3,17 @@ using System.Globalization;
 using System.Security.Cryptography;
 using JetBrains.Annotations;
 using NUnit.Framework;
+using NUnit.Framework.Constraints;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.Tilemaps;
 using UnityEngine.Timeline;
 
 public class redSlimeScript : MonoBehaviour, IDamageable
 {
+    public GameObject player;
     public Collider2D searchZone;
     public Rigidbody2D rb;
     public Transform playerPosition;
@@ -21,7 +24,6 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     public float Health = 4;
     public bool IsTouchingRedSlime = false;
     public groundscript groundscript;
-    public redSlimeScript redSlimeScripts;
     public float knockBackRange = 0.5f;
     public jumpScriptPlayer jumpScriptPlayer;
     public Animator animator;
@@ -41,15 +43,18 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerPosition = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
-        slimeScript = GameObject.FindGameObjectWithTag("Player").GetComponent<Slime>();
-        playerPosition = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
-        playerRb = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        player = GameObject.FindGameObjectWithTag("Player");
+        playerPosition = player.GetComponent<Transform>();
+        slimeScript = player.GetComponent<Slime>();
+        playerPosition = player.GetComponent<Transform>();
+        playerRb =player.GetComponent<Rigidbody2D>();
         redSlimeCollider = gameObject.GetComponent<Collider2D>();
         groundscript = GameObject.FindAnyObjectByType<groundscript>().GetComponent<groundscript>();
-        jumpScriptPlayer = GameObject.FindGameObjectWithTag("Player").GetComponent<jumpScriptPlayer>();
+        jumpScriptPlayer = player.GetComponent<jumpScriptPlayer>();
         tilemapCollider2D = GameObject.FindGameObjectWithTag("Ground").GetComponent<TilemapCollider2D>();
         logicScript = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
+        
+
         
 
 
@@ -57,7 +62,24 @@ public class redSlimeScript : MonoBehaviour, IDamageable
 
     // Update is called once per frame
     void Update()
-    {
+    {        if(stun >0)
+        {
+            isStunend = true;
+        }
+        if(isStunend)
+        {
+            stun -= Time.deltaTime;
+            if(stun <= 0)
+            {
+                isStunend = false;
+            }
+            else
+            {
+             return;
+           
+            }
+            
+        }
     if(rb.linearVelocityX > 20)
         {
             rb.linearVelocityX = 0;
@@ -145,6 +167,8 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     void FixedUpdate()
     
 {
+            if(isStunend) return;
+
         Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
             if(IsDead) return;
@@ -226,13 +250,14 @@ public class redSlimeScript : MonoBehaviour, IDamageable
             animator.SetTrigger("Die");
             animator.SetBool("IsDead",true);
             IsDead = true;
+        gameObject.layer = LayerMask.NameToLayer("DeadEnemy");
             rb.linearVelocityX = 0;
             Destroy(gameObject, animator.GetCurrentAnimatorClipInfo(0).Length);
         }
     }
     public bool check()
     {
-    
+            
         Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
         if (redSlimeCollider.IsTouching(playerCollider))
@@ -269,9 +294,15 @@ public class redSlimeScript : MonoBehaviour, IDamageable
     public void attack()
     {
                 if(IsDead) return;
+                if(isStunend) return;
 
-        Collider2D playerCollider = GameObject.FindGameObjectWithTag("Player").GetComponent<Collider2D>();
 
+        Collider2D[] playerColliders = GameObject.FindGameObjectWithTag("Player").GetComponents<Collider2D>();
+        foreach(Collider2D col in playerColliders)
+        {
+            if (col.isActiveAndEnabled)
+            {
+                Collider2D playerCollider = col;
         slimeScript.damage(1);
 
         Vector2 offset =  playerCollider.transform.position-transform.position;
@@ -284,5 +315,10 @@ public class redSlimeScript : MonoBehaviour, IDamageable
 
                 float force = Mathf.Lerp(2, 8, closeness);
     slimeScript.knockBack(knockBackForce*force,dir,0.4f);
+            }
+        }
+
+
+
     }
 }

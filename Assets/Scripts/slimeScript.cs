@@ -37,13 +37,13 @@ public class Slime : MonoBehaviour
     public float immunity;
     bool isStunend =false;
     float stun;
-    static float knockbackForce =1;
-    static float attackDamage = 2;
-    static float stunTime = 0.05f;
+    public static float knockbackForce =1;
+    public static float attackDamage = 2;
+    public static float stunTime = 0.8f;
     [SerializeField] Collider2D DashAttackCol;
     public LogicScript logicScript;
     List<Collider2D> dashAttackEnemyHit = new List<Collider2D>();
-    static float dashCd = 2;
+    public static float dashCd = 0.5f;
     float currentDashCd;
 
 
@@ -71,7 +71,11 @@ public class Slime : MonoBehaviour
             {
                 isStunend = false;
             }
-        return;
+            else
+            {
+             return;
+           
+            }
             
         }
         if (eat.action.WasPressedThisFrame())
